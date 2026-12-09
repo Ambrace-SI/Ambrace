@@ -30,6 +30,12 @@ export const CONTACT = {
   business: "business@ambrace.in",
 } as const;
 
+/**
+ * How many days we take to act on an emailed request to see or delete data.
+ * The privacy policy and the delete-account page both state it.
+ */
+export const DELETION_REPLY_DAYS = 30;
+
 /** One is picked on each visit, so returning visitors meet a new line. */
 export const HEADLINES = [
   "More understanding. Less after-school rush.",
