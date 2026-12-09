@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Part, PageShell } from "@/components/site/page-shell";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, DELETION_REPLY_DAYS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 /** Change this date whenever the policy below changes. */
-const LAST_UPDATED = "22 November 2026";
+const LAST_UPDATED = "9 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -148,8 +148,25 @@ export default function PrivacyPage() {
         <p>
           We keep your account and viva history while your account is open, so
           you can see your progress. If you ask us to delete your account, we
-          delete your personal information within 30 days, except where the law
-          requires us to keep it longer.
+          delete your personal information within {DELETION_REPLY_DAYS} days,
+          except where the law requires us to keep it longer.
+        </p>
+      </Part>
+
+      <Part id="delete" title="Deleting your account">
+        <p>
+          You can delete your account yourself, in the Ambrace Android app or on
+          the web. It is deleted straight away, with your profile, your vivas
+          and reports, and your place in any groups, and it can&apos;t be
+          undone. If you can&apos;t sign in, email{" "}
+          <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a> from the
+          account&apos;s email address and we delete it within{" "}
+          {DELETION_REPLY_DAYS} days.
+        </p>
+        <p>
+          Records held by our analytics provider are removed when you email us.{" "}
+          <a href="/delete-account/">Delete your Ambrace account</a> has the
+          steps, and what is deleted and kept.
         </p>
       </Part>
 
@@ -168,8 +185,8 @@ export default function PrivacyPage() {
           You can ask to see, correct or delete your information, or to withdraw
           your consent, by writing to{" "}
           <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a>. We will
-          reply within 30 days. These rights include those under India’s Digital
-          Personal Data Protection Act, 2023.
+          reply within {DELETION_REPLY_DAYS} days. These rights include those
+          under India’s Digital Personal Data Protection Act, 2023.
         </p>
       </Part>
 

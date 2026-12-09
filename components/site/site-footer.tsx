@@ -41,6 +41,9 @@ export function SiteFooter() {
             <Link href="/privacy/" className="hover:underline">
               Privacy
             </Link>
+            <Link href="/delete-account/" className="hover:underline">
+              Delete your account
+            </Link>
           </nav>
         </div>
       </div>

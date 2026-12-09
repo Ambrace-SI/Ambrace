@@ -5,6 +5,9 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 
 import HomePage from "@/app/page";
 import InvestorsPage from "@/app/investors/page";
+import DeleteAccountPage, {
+  metadata as deleteAccountMetadata,
+} from "@/app/delete-account/page";
 import PrivacyPage from "@/app/privacy/page";
 
 beforeAll(() => {
@@ -104,5 +107,73 @@ describe("the other pages", () => {
     ).toBeTruthy();
     expect(container.textContent).toMatch(/Limited Use/);
     expect(container.textContent).toMatch(/delete/i);
+  });
+
+  test("privacy has a deletion section that links to the delete-account page", () => {
+    const { container } = render(<PrivacyPage />);
+    const section = container.querySelector("section#delete")!;
+
+    expect(section).toBeTruthy();
+    expect(section.querySelector('a[href="/delete-account/"]')).toBeTruthy();
+  });
+});
+
+describe("the delete-account page", () => {
+  test("is titled for Google Play and names Ambrace", () => {
+    render(<DeleteAccountPage />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Delete your Ambrace account",
+      }),
+    ).toBeTruthy();
+    expect(deleteAccountMetadata.title).toBe("Delete your Ambrace account");
+  });
+
+  test("gives the steps in the Android app and on the web", () => {
+    render(<DeleteAccountPage />);
+
+    expect(
+      screen.getByRole("heading", { name: "In the Android app" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "On the web" })).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "app.ambrace.in" }).getAttribute("href"),
+    ).toBe("https://app.ambrace.in");
+  });
+
+  test("someone who can't sign in emails us, with a stated time", () => {
+    const { container } = render(<DeleteAccountPage />);
+    const byEmail = container.querySelector("section#by-email")!;
+
+    expect(
+      byEmail
+        .querySelector("a")!
+        .getAttribute("href")!
+        .startsWith("mailto:kaushal@ambrace.in?subject="),
+    ).toBe(true);
+    expect(byEmail.textContent).toMatch(/within 30 days/);
+  });
+
+  test("says what is deleted and what is kept, pointing to the privacy policy", () => {
+    const { container } = render(<DeleteAccountPage />);
+
+    expect(container.querySelector("section#deleted")!.textContent).toMatch(
+      /can't be undone/,
+    );
+    const kept = container.querySelector("section#kept")!;
+    expect(kept.textContent).toMatch(/analytics/);
+    expect(kept.querySelector('a[href="/privacy/#delete"]')).toBeTruthy();
+  });
+
+  test("is linked from the footer", () => {
+    render(<DeleteAccountPage />);
+
+    expect(
+      screen
+        .getByRole("contentinfo")
+        .querySelector('a[href^="/delete-account"]'),
+    ).toBeTruthy();
   });
 });
