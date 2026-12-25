@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 /** Change this date whenever the policy below changes. */
-const LAST_UPDATED = "9 December 2026";
+const LAST_UPDATED = "25 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -44,8 +44,11 @@ export default function PrivacyPage() {
             Google account. We do not receive your Google password.
           </li>
           <li>
-            <strong>Profile details you give us,</strong> such as your class and
-            the subjects you study.
+            <strong>Profile details you give us:</strong> your name, your
+            WhatsApp or phone number, whether you are a student or a teacher,
+            your class, the subjects you study, the language you want to talk in
+            and, if you choose to add them, your board and your school’s name
+            and address.
           </li>
           <li>
             <strong>Viva sessions.</strong> When you take a viva, your voice is
