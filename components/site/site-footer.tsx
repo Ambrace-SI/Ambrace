@@ -29,9 +29,6 @@ export function SiteFooter() {
             <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
               Contact
             </p>
-            <a href={`mailto:${CONTACT.founder}`} className="hover:underline">
-              {CONTACT.founder}
-            </a>
             <a href={`mailto:${CONTACT.business}`} className="hover:underline">
               {CONTACT.business}
             </a>
