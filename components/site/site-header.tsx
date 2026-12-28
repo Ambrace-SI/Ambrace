@@ -36,13 +36,13 @@ export function SiteHeader({ links = [] }: { links?: readonly NavLink[] }) {
           className="hidden items-center gap-8 text-[15px] text-muted-foreground md:flex"
         >
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

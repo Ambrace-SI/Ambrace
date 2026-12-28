@@ -1,8 +1,18 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon } from "lucide-react";
+import Link from "next/link";
 
 import { PartnerLogo } from "@/components/landing/partner-logo";
 import { NightSky } from "@/components/landing/night-sky";
 import { Reveal, RevealItem } from "@/components/motion/reveal";
+import {
+  ClassInsightScreen,
+  LiveScreen,
+  ReportScreen,
+} from "@/components/product/app-screen";
+import { TryQuestion } from "@/components/product/try-question";
+import { VivaSteps } from "@/components/product/viva-steps";
+import { BookSchoolDemo, TryNow } from "@/components/site/actions";
+import { DemoFilm } from "@/components/site/demo-film";
 import { SectionHeading } from "@/components/site/section-heading";
 import { BACKERS, CONTACT, FOUNDERS } from "@/lib/site";
 
@@ -64,6 +74,50 @@ export function BackedByStrip() {
   );
 }
 
+/** The product in one sentence, and what it looks like. */
+export function WhatItIs() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-36">
+      <SectionHeading id="what">
+        A voice AI that asks you to explain what you learned.
+      </SectionHeading>
+      <Reveal delay={0.1}>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+          A viva is a short spoken exam. Ambrace holds one on an NCERT chapter,
+          listens to the answers, and shows what a student understands and what
+          to work on next.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <DemoFilm />
+          <Link
+            href="/product/"
+            className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+          >
+            Explore the product
+          </Link>
+        </div>
+      </Reveal>
+      <Reveal
+        delay={0.15}
+        className="mt-14 rounded-3xl border border-[#3a3946] bg-[#0b0b10] p-4 sm:px-[9%] sm:py-14"
+      >
+        <LiveScreen />
+      </Reveal>
+    </section>
+  );
+}
+
+/** A real question to answer before signing up. */
+export function TryOne() {
+  return (
+    <section className="border-y bg-band">
+      <div className="mx-auto max-w-7xl px-6 py-28">
+        <TryQuestion />
+      </div>
+    </section>
+  );
+}
+
 const STORY = [
   {
     tag: "In class",
@@ -86,7 +140,7 @@ const STORY = [
 export function Why() {
   return (
     <section className="mx-auto max-w-7xl px-6 pt-36 pb-28">
-      <SectionHeading index="01" label="Why we exist" id="why">
+      <SectionHeading label="Why we exist" id="why">
         Every child learns differently. A classroom teaches everyone the same
         way.
       </SectionHeading>
@@ -115,61 +169,113 @@ export function Why() {
   );
 }
 
-const STEPS = [
-  {
-    tag: "Talk",
-    title: "Take a viva",
-    body: "Pick a subject and a chapter, and just talk. Ambrace asks, listens and follows up, the way a good teacher would.",
-  },
-  {
-    tag: "Understand",
-    title: "Learn how you learn",
-    body: "What you know and what you don’t, how you explain, where you hesitate, and which kinds of examples make things click.",
-  },
-  {
-    tag: "Grow",
-    title: "Get a plan that fits you",
-    body: "A study plan built on your strengths and gaps, in the way you learn best. We check it with you before it starts.",
-    soon: true,
-  },
-];
-
 export function HowItWorks() {
   return (
     <section className="border-y bg-band">
       <div className="mx-auto max-w-7xl px-6 py-36">
-        <SectionHeading index="02" label="How it works" id="how">
+        <SectionHeading id="how">
           Take a viva. Find out how you learn.
         </SectionHeading>
-        <div className="mt-18 grid gap-5 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <Reveal
-              key={step.title}
-              delay={i * 0.1}
-              className={`${card} flex min-h-72 flex-col gap-4 p-8`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[13px] text-muted-foreground">
-                  0{i + 1}
-                </span>
-                {"soon" in step && step.soon ? (
-                  <span className="rounded-full bg-ember px-2.5 py-1 font-mono text-[11px] tracking-[0.1em] text-ember-foreground uppercase">
-                    Coming soon
-                  </span>
-                ) : (
-                  <span className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
-                    {step.tag}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-auto text-[26px] font-medium tracking-[-0.02em]">
-                {step.title}
-              </h3>
-              <p className="text-muted-foreground">{step.body}</p>
-            </Reveal>
-          ))}
-        </div>
+        <VivaSteps />
+        <p className="mt-12 max-w-2xl text-muted-foreground">
+          <strong className="font-medium text-foreground">
+            Coming soon: a plan that fits you.
+          </strong>{" "}
+          A study plan built on your strengths and gaps, in the way you learn
+          best. We check it with you before it starts.
+        </p>
       </div>
+    </section>
+  );
+}
+
+const FOR_SCHOOLS = [
+  "Students join with one code",
+  "Every student’s report in one place",
+  "Class insight: what the class is missing and who to help first",
+];
+
+/** The two ways in: a student on their own, or a school with its classes. */
+export function TwoWaysIn() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-36">
+      <SectionHeading id="for-whom">
+        For one student, or a whole class.
+      </SectionHeading>
+      <div className="mt-14 grid gap-5 lg:grid-cols-[7fr_5fr]">
+        <Reveal className={`${card} flex flex-col overflow-hidden pt-9 pl-9`}>
+          <div className="flex flex-col items-start pr-9 pb-10">
+            <h3 className="text-[26px] leading-tight font-medium tracking-[-0.02em]">
+              Students and families
+            </h3>
+            <p className="mt-3 mb-7 max-w-md text-muted-foreground">
+              Start on your own, at home, on any chapter you are studying. No
+              school account needed. Free during early access.
+            </p>
+            <TryNow />
+          </div>
+          <ReportScreen className="mt-auto -mb-px rounded-r-none rounded-bl-none" />
+        </Reveal>
+        <Reveal
+          delay={0.1}
+          className={`${card} flex flex-col overflow-hidden pt-9 pl-9`}
+        >
+          <div className="flex flex-col items-start pr-9 pb-10">
+            <h3 className="text-[26px] leading-tight font-medium tracking-[-0.02em]">
+              Schools and teachers
+            </h3>
+            <p className="mt-3 text-muted-foreground">
+              Set one viva for the class and see what to teach again before the
+              next lesson.
+            </p>
+            <ul className="mt-6 mb-7 flex flex-col gap-3">
+              {FOR_SCHOOLS.map((line) => (
+                <li key={line} className="flex gap-3">
+                  <CheckIcon
+                    aria-hidden="true"
+                    className="mt-0.5 size-5 flex-none text-ember-text"
+                  />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <BookSchoolDemo />
+          </div>
+          <div className="relative min-h-72 flex-1 max-sm:aspect-4/5">
+            <ClassInsightScreen
+              shape="card"
+              className="absolute inset-x-0 top-0 rounded-r-none rounded-bl-none"
+            />
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function AppComingSoon() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 pb-36">
+      <Reveal className="grid items-center gap-x-12 overflow-hidden rounded-3xl border bg-sky px-7 lg:grid-cols-[7fr_5fr] lg:px-16">
+        <div className="pt-12 pb-10 lg:py-18">
+          <h2 className="text-[clamp(2.125rem,4.4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] text-balance">
+            The Ambrace app is coming soon.
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            Your vivas and reports, in your pocket. Android comes first. Until
+            then, Ambrace works in your phone’s browser.
+          </p>
+          <div className="mt-8">
+            <TryNow />
+          </div>
+        </div>
+        <div className="h-[390px] w-full max-w-[300px] self-end justify-self-center overflow-hidden rounded-t-[44px] border border-b-0 border-[#55536a] bg-[#0b0b10] px-2 pt-2 lg:h-[464px]">
+          <LiveScreen
+            shape="phone"
+            className="rounded-t-[35px] rounded-b-none border-0 shadow-none"
+          />
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -185,7 +291,7 @@ export function LearningProfile() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-x-24 gap-y-14 px-6 py-36 lg:grid-cols-2">
       <div>
-        <SectionHeading index="03" label="Gets to know you" id="profile">
+        <SectionHeading label="Gets to know you" id="profile">
           Ambrace gets to know you, like a good teacher does.
         </SectionHeading>
         <Reveal delay={0.1}>
@@ -243,7 +349,7 @@ export function WhatsNext() {
   return (
     <section className="border-t bg-band">
       <div className="mx-auto max-w-7xl px-6 py-36">
-        <SectionHeading index="04" label="What’s next" id="next">
+        <SectionHeading label="What’s next" id="next">
           Starting simple. Going deep.
         </SectionHeading>
         <ol className="mt-18 grid gap-5 md:grid-cols-3">
@@ -278,9 +384,8 @@ export function Vision() {
     <section className="relative overflow-hidden border-y bg-sky">
       <NightSky count={50} seed={31} className="inset-0" />
       <Reveal className="relative mx-auto max-w-4xl px-6 py-40 text-center">
-        <p className="flex justify-center gap-4 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
-          <span className="text-ember-text">05</span>
-          <span>Our vision</span>
+        <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+          Our vision
         </p>
         <h2
           id="vision"
@@ -302,7 +407,7 @@ export function Vision() {
 export function Founders() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-36">
-      <SectionHeading index="06" label="Founders" id="team">
+      <SectionHeading label="Founders" id="team">
         Built by the students who needed it.
       </SectionHeading>
       <div className="mt-18 grid gap-5 md:grid-cols-2">
@@ -354,7 +459,7 @@ export function BackedBy() {
   return (
     <section className="border-t">
       <div className="mx-auto max-w-7xl px-6 py-32">
-        <SectionHeading index="07" label="Backed by" id="backers">
+        <SectionHeading label="Backed by" id="backers">
           In good company, early.
         </SectionHeading>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

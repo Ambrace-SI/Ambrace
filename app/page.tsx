@@ -1,24 +1,21 @@
 import { Hero } from "@/components/landing/hero";
 import {
+  AppComingSoon,
   BackedBy,
   BackedByStrip,
   Closing,
   Founders,
   HowItWorks,
   LearningProfile,
+  TryOne,
+  TwoWaysIn,
   Vision,
+  WhatItIs,
   WhatsNext,
   Why,
 } from "@/components/landing/sections";
 import { SiteFooter } from "@/components/site/site-footer";
-import { appUrl } from "@/lib/site";
-
-const NAV = [
-  { href: "#why", label: "Why" },
-  { href: "#how", label: "How it works" },
-  { href: "#next", label: "What’s next" },
-  { href: "#team", label: "Team" },
-] as const;
+import { NAV, appUrl } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -26,8 +23,12 @@ export default function HomePage() {
       {/* The backers sit along the bottom of the first screen. */}
       <Hero appUrl={appUrl()} links={NAV} footer={<BackedByStrip />} />
       <main>
+        <WhatItIs />
+        <TryOne />
         <Why />
         <HowItWorks />
+        <TwoWaysIn />
+        <AppComingSoon />
         <LearningProfile />
         <WhatsNext />
         <Vision />
