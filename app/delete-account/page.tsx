@@ -26,13 +26,14 @@ export default function DeleteAccountPage() {
       title="Delete your Ambrace account"
       intro={
         <p>
-          You can delete your Ambrace account, and everything stored with it,
-          yourself at any time: in the Ambrace Android app or on the web. If you
-          can&apos;t sign in, we&apos;ll delete it for you.
+          You can delete your Ambrace account yourself at any time, with its
+          profile, vivas and reports: on the web or, if you are a student, in
+          the Ambrace Android app. If you can&apos;t sign in, we&apos;ll delete
+          it for you.
         </p>
       }
     >
-      <Part id="in-the-app" title="In the Android app">
+      <Part id="in-the-app" title="In the Android app (students)">
         <ol className="flex list-decimal flex-col gap-2 pl-5">
           <li>Open Ambrace and sign in.</li>
           <li>
@@ -75,29 +76,31 @@ export default function DeleteAccountPage() {
           {DELETION_REPLY_DAYS} days. We tell you when it is done.
         </p>
         <p>
-          A parent or guardian can ask the same for their child&apos;s account.
+          A parent or guardian can ask the same for their child&apos;s account,
+          from their own email address. Tell us the account&apos;s email
+          address, and we will check the request first.
         </p>
       </Part>
 
       <Part id="deleted" title="What is deleted">
         <ul>
           <li>
-            Your profile: your name, phone number, class, board and school.
+            Your profile: your name, phone number, class, board, subjects,
+            language and school.
           </li>
           <li>
             Your sign-in account: your email address and password, or the link
             to your Google account.
           </li>
-          <li>
-            Your vivas: their transcripts, feedback reports and study plans.
-          </li>
+          <li>Your vivas: their transcripts and reports.</li>
           <li>
             Your place in any groups you joined, and the copies of your reports
             your teachers could see.
           </li>
           <li>
-            For a teacher: the groups you made and the vivas you set in them,
-            for every student in them, with their class results.
+            For a teacher: the groups you made, the vivas you set in them, and
+            your copies of students&apos; reports. Students keep their own vivas
+            and reports.
           </li>
         </ul>
         <p>
@@ -108,15 +111,16 @@ export default function DeleteAccountPage() {
 
       <Part id="kept" title="What we keep">
         <p>
-          Our product analytics provider keeps records of how the app was used,
-          such as which screens were opened, with the name, email, class and
-          school the app sent with them. Deleting your account in the app does
+          PostHog, the service that shows us how Ambrace is used, keeps records
+          such as which screens you opened, with your name, email, class, board
+          and school name. Deleting your account, in the app or on the web, does
           not remove these. To have them removed too, email us as above, and we
           remove them within {DELETION_REPLY_DAYS} days.
         </p>
         <p>
-          We keep anything else only where the law requires us to. See our{" "}
-          <a href="/privacy/#delete">privacy policy</a>.
+          We also keep server logs for 30 days, and a scrambled form of the
+          account&apos;s ID permanently, so a deleted account cannot be used
+          again. See our <a href="/privacy/#delete">privacy policy</a>.
         </p>
       </Part>
     </PageShell>

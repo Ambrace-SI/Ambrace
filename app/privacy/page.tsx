@@ -6,11 +6,11 @@ import { CONTACT, DELETION_REPLY_DAYS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "How Ambrace collects, uses and protects information about students and visitors.",
+    "How Ambrace collects, uses, shares and deletes information in its web app, Android app and website.",
 };
 
 /** Change this date whenever the policy below changes. */
-const LAST_UPDATED = "25 December 2026";
+const LAST_UPDATED = "28 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -20,17 +20,40 @@ export default function PrivacyPage() {
       intro={
         <p>
           Last updated {LAST_UPDATED}. This policy explains what information
-          Ambrace collects when you use the Ambrace app (app.ambrace.in) and
-          this website (ambrace.in), why we collect it, and the choices you
-          have.
+          Ambrace collects when you use the Ambrace web app (app.ambrace.in),
+          the Ambrace app for Android and this website (ambrace.in), why we
+          collect it, who we share it with, and the choices you have.
         </p>
       }
     >
+      <Part id="short" title="In short">
+        <ul>
+          <li>
+            We do not record your voice. We keep a written transcript and your
+            report.
+          </li>
+          <li>
+            Teachers see the reports of vivas they set, never the transcripts.
+          </li>
+          <li>
+            We do not sell personal information, and we do not show advertising.
+          </li>
+          <li>
+            You can delete your account at any time, and your profile, vivas and
+            reports go with it.
+          </li>
+        </ul>
+      </Part>
+
       <Part id="who" title="Who we are">
         <p>
           Ambrace is an education technology start-up based in India,
           pre-incubated at IIT Madras. In this policy, “Ambrace”, “we” and “us”
-          mean the Ambrace team. You can reach us at{" "}
+          mean the Ambrace team, who decide how your information is used.
+        </p>
+        <p>
+          Where the web app, the Android app and this website differ, we say so.
+          For anything about privacy, write to{" "}
           <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a>.
         </p>
       </Part>
@@ -38,49 +61,96 @@ export default function PrivacyPage() {
       <Part id="collect" title="What we collect">
         <ul>
           <li>
-            <strong>Account details.</strong> When you sign up with email, we
-            receive your email address and name. When you sign in with Google,
-            we receive your name, email address and profile picture from your
-            Google account. We do not receive your Google password.
+            <strong>Sign-in details.</strong> Your email address and, if you
+            sign up with email, a password. If you use Google instead, see
+            “Information from Google” below.
           </li>
           <li>
-            <strong>Profile details you give us:</strong> your name, your
-            WhatsApp or phone number, whether you are a student or a teacher,
-            your class, the subjects you study, the language you want to talk in
-            and, if you choose to add them, your board and your school’s name
-            and address.
+            <strong>Profile details.</strong> Your name, your WhatsApp or phone
+            number, whether you are a student or a teacher, the language you
+            want to talk in and, for students, your class. You can also add your
+            subjects, board, and school name and address, but you do not have
+            to.
           </li>
           <li>
-            <strong>Viva sessions.</strong> When you take a viva, your voice is
-            streamed live to our speech and AI provider so the examiner can hear
-            and answer you. We do not keep recordings of your voice. We keep a
-            written transcript of the conversation, the subject, chapter and
-            topics you chose, and the feedback and study plan we produce, so you
-            can see your history and progress.
+            <strong>Vivas.</strong> The subject, chapter and topics you choose,
+            a written transcript of what you and the examiner said, and your
+            report. Your voice is sent live to Google so the examiner can hear
+            and answer you. We do not keep a recording of it.
           </li>
           <li>
-            <strong>Usage and device information,</strong> such as pages
-            visited, the browser and device type, and technical events (for
-            example, whether the microphone connected), used to keep the service
-            working and to improve it.
+            <strong>Groups.</strong> The groups you make or join, and the vivas
+            set in them.
+          </li>
+          <li>
+            <strong>How you use Ambrace.</strong> The screens you open, what you
+            press on the web app, when a viva starts and ends, how well the
+            voice connection worked, errors, ratings you give, and problems you
+            report.
+          </li>
+          <li>
+            <strong>Device details.</strong> Your browser or phone model, its
+            system version, language and time zone, and technical details such
+            as your IP address.
+          </li>
+          <li>
+            <strong>Your consent.</strong> Which version of our consent wording
+            you agreed to, and when.
           </li>
         </ul>
         <p>
-          This website itself does not ask for any personal information and sets
-          no advertising cookies.
+          This website has no sign-up and sets no advertising cookies. It only
+          remembers your light or dark theme, in your own browser.
         </p>
+      </Part>
+
+      <Part id="android" title="The Android app">
+        <p>
+          The Android app is for students, and handles information in the same
+          way as the web app. These points are specific to it:
+        </p>
+        <ul>
+          <li>
+            <strong>Microphone.</strong> The app asks for it the first time you
+            start a viva, and uses it only while a viva is on. You can turn it
+            off in your phone’s settings, but a viva needs it.
+          </li>
+          <li>
+            <strong>What it does not ask for.</strong> Your location, contacts,
+            camera or photos. It has no advertising.
+          </li>
+          <li>
+            <strong>On your phone.</strong> Your sign-in is kept in the phone’s
+            secure storage and removed when you sign out. The app also keeps
+            your theme, and usage records waiting to be sent.
+          </li>
+          <li>
+            <strong>Reporting a problem.</strong> If you report a problem with a
+            viva or its report, we receive the reason you chose, which viva it
+            was, and where in it the problem was. We may then read that viva’s
+            transcript to look into it.
+          </li>
+          <li>
+            <strong>Deleting your account.</strong> Students can do it in the
+            app, at the end of the Profile screen.
+          </li>
+        </ul>
       </Part>
 
       <Part id="google" title="Information from Google">
         <p>
-          If you choose “Sign in with Google”, we request only your basic
-          profile (name and profile picture) and your email address. We use them
-          solely to create and secure your Ambrace account, to show your name in
-          the app, and to contact you about your account. We do not use Google
-          user data for advertising, we do not sell it, and we do not share it
-          with anyone except the service providers listed below who help us run
-          Ambrace. Ambrace’s use of information received from Google APIs
-          adheres to the{" "}
+          Signing in with Google is optional. If you choose it on the web, we
+          receive your name, email address, profile picture and Google account
+          ID. On Android, we use your email address and Google account ID. We
+          never receive your Google password.
+        </p>
+        <p>
+          We use this to create and secure your account, to fill in your name
+          for you, to contact you about your account, and to run, fix and
+          improve Ambrace. We do not use it for advertising or sell it. We share
+          it only with the service providers listed below, and your name is
+          shown in groups as described in “What teachers can see”. Ambrace’s use
+          of information received from Google APIs adheres to the{" "}
           <a
             href="https://developers.google.com/terms/api-services-user-data-policy"
             target="_blank"
@@ -95,101 +165,205 @@ export default function PrivacyPage() {
       <Part id="use" title="How we use information">
         <ul>
           <li>
-            To run the viva, assess answers, and produce feedback and study
-            plans.
+            To run the viva for your class, board and language, and write your
+            report.
           </li>
           <li>
-            To understand how you learn, so explanations and plans fit you.
+            To show you your past vivas and reports, and to show teachers the
+            reports of the vivas they set.
           </li>
-          <li>To keep your account secure and the service reliable.</li>
-          <li>To improve Ambrace, including the quality of its teaching.</li>
-          <li>To reply when you contact us.</li>
+          <li>To keep accounts secure, find problems and fix them.</li>
+          <li>
+            To understand who uses Ambrace and how, and improve it. This
+            includes your school’s name, if you add it.
+          </li>
+          <li>
+            To contact you about your account, and to reply when you write to
+            us.
+          </li>
         </ul>
         <p>
-          We do not sell personal information, and we do not show advertising.
+          Reports are written by AI from what you said. They have no marks, and
+          they can be wrong. Ambrace does not use them to make decisions about
+          you, but a teacher may use them to see where you need help.
         </p>
       </Part>
 
       <Part id="share" title="Who we share it with">
         <p>
-          We share information only with service providers that help us run
-          Ambrace, under contract, such as:
+          We share information with these service providers, who help us run
+          Ambrace:
         </p>
         <ul>
           <li>
-            Amazon Web Services, for hosting, storage and sign-in (in India,
-            Mumbai region).
+            <strong>Amazon Web Services</strong> hosts the app and handles
+            sign-in. It stores your account, profile, transcripts and reports in
+            Mumbai, India.
           </li>
           <li>
-            Google, for live speech and AI processing during a viva, and for
-            Google sign-in.
+            <strong>Google</strong> runs the live examiner. It receives your
+            voice during a viva, with your name, class, board, language and
+            chosen topics. It also writes class insights for teachers from
+            students’ reports. We replace the names on students’ profiles first,
+            but a nickname or a misspelt name could remain. It provides Google
+            sign-in, and Google Play for the Android app.
           </li>
           <li>
-            A product analytics provider, to understand how the app is used and
-            to find problems.
+            <strong>Anthropic</strong> writes your report. It receives the
+            transcript, with your class, board and topics. We take out the name
+            on your profile first, but not other things you say about yourself,
+            so please keep personal details out of your answers.
           </li>
-          <li>Vercel, which hosts this website.</li>
+          <li>
+            <strong>PostHog</strong> shows us how the apps are used and helps us
+            find problems. It receives your name, email address, class, board,
+            school name, and the usage and device details above. On the web app,
+            this can include recordings of how the screens are used, but not of
+            your voice.
+          </li>
+          <li>
+            <strong>Expo</strong> delivers updates to the Android app. Your
+            phone contacts it when the app opens.
+          </li>
+          <li>
+            <strong>Vercel</strong> hosts this website. It receives your IP
+            address and browser details.
+          </li>
+          <li>
+            <strong>YouTube (Google)</strong> plays our demo film on this
+            website. It receives your IP address and device details, only if you
+            press play.
+          </li>
         </ul>
         <p>
-          We may also disclose information if the law requires it, or to protect
-          the safety of our users.
+          We do not sell personal information. We may disclose it if the law
+          requires it, or to protect the safety of our users.
+        </p>
+      </Part>
+
+      <Part id="teachers" title="What teachers can see">
+        <p>
+          When you join a teacher’s group, the teacher sees your name and class,
+          and you see the teacher’s name. Students in a group are not shown to
+          each other. For the vivas a teacher sets, they see whether and when
+          you finished, your report, and a class insight that can mention you by
+          name.
+        </p>
+        <p>
+          Teachers cannot see transcripts, your phone number or email address,
+          or vivas you take on your own. If you leave the group, they keep the
+          reports of the vivas you finished for them. Deleting your account
+          removes those too.
+        </p>
+      </Part>
+
+      <Part id="where" title="Where information is processed">
+        <p>
+          We store your account, profile, transcripts and reports in India. Some
+          of the providers above process information in other countries,
+          including the United States.
         </p>
       </Part>
 
       <Part id="children" title="Students under 18">
         <p>
-          Ambrace is made for school students, many of whom are under 18. A
-          parent or guardian should agree to a child’s use of Ambrace. We
-          collect only what the service needs, never use a child’s information
-          for advertising or profiling for commercial purposes, and a parent or
-          guardian may ask us at any time to see or delete their child’s
-          information.
+          Ambrace is made for school students, many of whom are under 18. Before
+          their first viva, every student confirms that they are 18 or older, or
+          that their parent or guardian agrees. If you are a parent and did not
+          agree, write to us from your own email with the email address of your
+          child’s account. We will check the request and delete the account
+          within {DELETION_REPLY_DAYS} days.
+        </p>
+        <p>
+          We never sell a child’s information or use it for advertising. A
+          parent or guardian can ask us at any time to see, correct or delete
+          it.
         </p>
       </Part>
 
       <Part id="keep" title="How long we keep it">
-        <p>
-          We keep your account and viva history while your account is open, so
-          you can see your progress. If you ask us to delete your account, we
-          delete your personal information within {DELETION_REPLY_DAYS} days,
-          except where the law requires us to keep it longer.
-        </p>
+        <ul>
+          <li>
+            <strong>Your account, vivas and reports:</strong> while your account
+            is open, so you can see your progress. You can delete a single viva
+            yourself. If a teacher set it, they keep their copy of the report.
+          </li>
+          <li>
+            <strong>Server logs:</strong> 30 days.
+          </li>
+          <li>
+            <strong>Usage records at PostHog:</strong> until you ask us to
+            remove them.
+          </li>
+          <li>
+            <strong>A scrambled form of a deleted account’s ID:</strong>{" "}
+            permanently, so the account cannot be used again.
+          </li>
+          <li>
+            <strong>What Google and Anthropic receive:</strong> they may keep it
+            for a time under their own terms.
+          </li>
+        </ul>
       </Part>
 
       <Part id="delete" title="Deleting your account">
         <p>
-          You can delete your account yourself, in the Ambrace Android app or on
-          the web. It is deleted straight away, with your profile, your vivas
-          and reports, and your place in any groups, and it can&apos;t be
-          undone. If you can&apos;t sign in, email{" "}
-          <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a> from the
-          account&apos;s email address and we delete it within{" "}
-          {DELETION_REPLY_DAYS} days.
+          Students can delete their account in the Android app, and anyone can
+          on the web. It is deleted straight away, with your profile, your vivas
+          and reports, and your place in any groups. It can’t be undone.
         </p>
         <p>
-          Records held by our analytics provider are removed when you email us.{" "}
+          If you can’t sign in, email{" "}
+          <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a> from the
+          account’s email address and we delete it within {DELETION_REPLY_DAYS}{" "}
+          days.
+        </p>
+        <p>
+          After that we still keep a scrambled form of the account’s ID, server
+          logs for 30 days, and usage records at PostHog, which include your
+          name and email address. Email us and we remove the PostHog records
+          within {DELETION_REPLY_DAYS} days.{" "}
           <a href="/delete-account/">Delete your Ambrace account</a> has the
-          steps, and what is deleted and kept.
+          steps.
         </p>
       </Part>
 
       <Part id="security" title="Security">
         <p>
-          Information is encrypted in transit and at rest, access is limited to
-          the people who need it to run the service, and AI providers receive
-          only short-lived, restricted access for each viva. No system is
-          perfectly secure, but we work to protect your information and will
-          tell you promptly if a breach affects you.
+          Information is encrypted on its way to us and where we store it.
+          Access is limited to the people who need it to run the service, and
+          the live examiner is reached with short-lived access made for each
+          viva. No system is perfectly secure. If a breach affects you, we will
+          tell you promptly what happened and what you can do.
         </p>
       </Part>
 
       <Part id="rights" title="Your choices and rights">
+        <p>You can:</p>
+        <ul>
+          <li>
+            ask what information we hold about you and who we have shared it
+            with;
+          </li>
+          <li>ask us to correct, complete or delete it;</li>
+          <li>
+            withdraw your consent. We then delete your account and your usage
+            records at PostHog, because Ambrace cannot work without your
+            consent;
+          </li>
+          <li>
+            name someone to make these requests for you if you die or cannot
+            make them yourself;
+          </li>
+          <li>complain to us about how we handled your information.</li>
+        </ul>
         <p>
-          You can ask to see, correct or delete your information, or to withdraw
-          your consent, by writing to{" "}
-          <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a>. We will
-          reply within {DELETION_REPLY_DAYS} days. These rights include those
-          under India’s Digital Personal Data Protection Act, 2023.
+          Write to <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a>{" "}
+          from your account’s email address, and we will reply within{" "}
+          {DELETION_REPLY_DAYS} days. These rights include those under India’s
+          Digital Personal Data Protection Act, 2023, as its parts take effect.
+          The Act also lets you complain to the Data Protection Board of India
+          if our reply does not settle it.
         </p>
       </Part>
 
@@ -202,7 +376,7 @@ export default function PrivacyPage() {
 
       <Part id="contact" title="Contact">
         <p>
-          Questions about privacy:{" "}
+          Privacy questions, requests and complaints:{" "}
           <a href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a>. Business
           enquiries:{" "}
           <a href={`mailto:${CONTACT.business}`}>{CONTACT.business}</a>.

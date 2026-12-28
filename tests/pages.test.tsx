@@ -181,7 +181,7 @@ describe("the landing page", () => {
     expect(container.textContent).not.toMatch(/harness|proprietary model/i);
   });
 
-  test("links investors and privacy from the footer, with both contact addresses", () => {
+  test("links investors and privacy from the footer, with the business address only", () => {
     render(<HomePage />);
     const footer = screen.getByRole("contentinfo");
 
@@ -189,11 +189,10 @@ describe("the landing page", () => {
     expect(footer.querySelector('a[href^="/investors"]')).toBeTruthy();
     expect(footer.querySelector('a[href^="/privacy"]')).toBeTruthy();
     expect(
-      footer.querySelector('a[href="mailto:kaushal@ambrace.in"]'),
-    ).toBeTruthy();
-    expect(
-      footer.querySelector('a[href="mailto:business@ambrace.in"]'),
-    ).toBeTruthy();
+      [...footer.querySelectorAll('a[href^="mailto:"]')].map(
+        (link) => link.textContent,
+      ),
+    ).toEqual(["business@ambrace.in"]);
     expect(footer.textContent).toContain("Making in India.");
     expect(footer.querySelector('a[href^="/product"]')).toBeTruthy();
     for (const name of ["Instagram", "X", "LinkedIn", "YouTube"])
@@ -312,7 +311,7 @@ describe("the delete-account page", () => {
     render(<DeleteAccountPage />);
 
     expect(
-      screen.getByRole("heading", { name: "In the Android app" }),
+      screen.getByRole("heading", { name: "In the Android app (students)" }),
     ).toBeTruthy();
     expect(screen.getByRole("heading", { name: "On the web" })).toBeTruthy();
     expect(
@@ -340,7 +339,7 @@ describe("the delete-account page", () => {
       /can't be undone/,
     );
     const kept = container.querySelector("section#kept")!;
-    expect(kept.textContent).toMatch(/analytics/);
+    expect(kept.textContent).toMatch(/PostHog/);
     expect(kept.querySelector('a[href="/privacy/#delete"]')).toBeTruthy();
   });
 
