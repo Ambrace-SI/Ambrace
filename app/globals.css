@@ -102,6 +102,13 @@
     @apply font-sans;
     scroll-behavior: smooth;
   }
+  /* The page behind an open dialog stays where it is. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    /* The backdrop does not reach the gutter, so shade that to match it. */
+    background: color-mix(in srgb, var(--background) 20%, black);
+  }
   body {
     @apply bg-background text-foreground;
     line-height: 1.6;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SocialLinks } from "@/components/site/social-links";
 import { CONTACT } from "@/lib/site";
 
 /**
@@ -17,6 +18,10 @@ export function SiteFooter() {
           <span className="font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
             Ambrace Super Intelligence
           </span>
+          <p className="mt-2 mb-4 max-w-xs text-[15px] text-muted-foreground">
+            A voice AI that helps students explain what they learn.
+          </p>
+          <SocialLinks />
         </div>
 
         <div className="flex flex-wrap gap-x-16 gap-y-8 text-[15px]">
@@ -31,6 +36,17 @@ export function SiteFooter() {
               {CONTACT.business}
             </a>
           </div>
+          <nav aria-label="Product" className="flex flex-col gap-2">
+            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
+              Product
+            </p>
+            <Link href="/product/" className="hover:underline">
+              Product overview
+            </Link>
+            <Link href="/product/#teachers" className="hover:underline">
+              For schools
+            </Link>
+          </nav>
           <nav aria-label="Company" className="flex flex-col gap-2">
             <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
               Company

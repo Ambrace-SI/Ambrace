@@ -54,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Smooth scrolling is for links within a page; a new page opens at its top.
+      data-scroll-behavior="smooth"
       className={`${heading.variable} ${body.variable} ${mono.variable} antialiased`}
       // The theme script sets a class and colour-scheme on <html> before React
       // loads, so this element differs from the static HTML on purpose.

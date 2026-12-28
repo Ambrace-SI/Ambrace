@@ -8,6 +8,7 @@ import {
   DEFAULT_APP_URL,
   FOUNDERS,
   HEADLINES,
+  SOCIALS,
   appUrl,
 } from "@/lib/site";
 
@@ -75,5 +76,14 @@ describe("the facts on the page", () => {
       founder: "kaushal@ambrace.in",
       business: "business@ambrace.in",
     });
+  });
+
+  test("social pages", () => {
+    expect(SOCIALS.map((s) => s.href)).toEqual([
+      "https://www.instagram.com/ambrace.si/",
+      "https://x.com/ambrace_si",
+      "https://www.linkedin.com/company/ambrace-si/",
+      "https://www.youtube.com/@ambrace_si",
+    ]);
   });
 });
