@@ -4,16 +4,17 @@ import type { ReactNode } from "react";
 
 import {
   ClassInsightScreen,
-  LiveScreen,
+  ReportScreen,
 } from "@/components/product/app-screen";
 import { ReportEvidence } from "@/components/product/report-evidence";
 import { Reveal } from "@/components/motion/reveal";
 import { BookSchoolDemo, TryNow } from "@/components/site/actions";
 import { DemoFilm } from "@/components/site/demo-film";
+import { Fact } from "@/components/site/fact";
 import { SectionHeading } from "@/components/site/section-heading";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { NAV } from "@/lib/site";
+import { NAV, SAFETY } from "@/lib/site";
 
 const TITLE = "The AI viva for classes 5 to 12";
 const DESCRIPTION =
@@ -43,25 +44,6 @@ const FOR_TEACHERS = [
   [
     "Know what to teach again",
     "Class insight shows what is missing and who to help first.",
-  ],
-] as const;
-
-const SAFETY = [
-  [
-    "No voice recordings",
-    "We keep the written transcript and the report. We do not keep the audio.",
-  ],
-  [
-    "Teachers see the report",
-    "Only for the vivas they set, and never the transcript.",
-  ],
-  [
-    "It stays on the chapter",
-    "The examiner keeps to the subject and topics the student chose.",
-  ],
-  [
-    "Families decide",
-    "Under 18, a parent or guardian agrees first. An account can be deleted.",
   ],
 ] as const;
 
@@ -124,7 +106,7 @@ export default function ProductPage() {
               <DemoFilm />
             </div>
           </div>
-          <LiveScreen />
+          <ReportScreen />
         </div>
       </div>
 
@@ -283,16 +265,5 @@ function Section({ band, children }: { band?: boolean; children: ReactNode }) {
 function Lead({ children }: { children: ReactNode }) {
   return (
     <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{children}</p>
-  );
-}
-
-function Fact({ term, text }: { term: string; text: string }) {
-  return (
-    <div>
-      <dt className="font-heading text-lg leading-snug font-medium tracking-[-0.015em]">
-        {term}
-      </dt>
-      <dd className="mt-1.5 text-muted-foreground">{text}</dd>
-    </div>
   );
 }

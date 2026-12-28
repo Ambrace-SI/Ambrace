@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 /*
  * Ambrace's own screens, drawn in code for the site: choosing a chapter, the
- * live viva, the report and the teacher's class insight, all for one sample
- * class and one chapter.
+ * live viva, the report, the teacher's class insight and the mobile app's home,
+ * all for one sample class and one chapter.
  *
  * Every size is in em and the root size follows the frame's width, so a screen
  * looks the same at any size. They are pictures, not controls: each is one
@@ -15,12 +15,18 @@ import { cn } from "@/lib/utils";
 
 type Shape = "window" | "card" | "phone";
 
+// On a phone a whole window would be too small to read. The text gets a size
+// of its own (its small labels are 11px), and the frame is as tall as it needs.
+const ON_A_PHONE = "max-sm:min-h-0 max-sm:text-[clamp(13.75px,4cqw,18px)]";
+
+// Between a phone and a wide page the text stops shrinking at 12.5px, and the
+// frame grows a little taller, by the same amount for every screen. A minimum
+// height rather than an aspect ratio, which would grow the width as well.
 const SHAPE: Record<Shape, string> = {
-  // On a phone a wide window would be unreadable, so it becomes a tall card.
-  window: "aspect-16/10 text-[1.75cqw] max-sm:aspect-4/5 max-sm:text-[2.9cqw]",
-  // The same tall card at every width, for narrow places.
-  card: "aspect-4/5 text-[2.9cqw]",
-  phone: "aspect-[9/15.5] text-[4.1cqw]",
+  window: `min-h-[max(62.5cqw,35em)] text-[max(1.75cqw,12.5px)] ${ON_A_PHONE}`,
+  // A window until the page has columns, then larger text for a narrow one.
+  card: `min-h-[max(62.5cqw,35em)] text-[max(1.75cqw,12.5px)] lg:min-h-0 lg:text-[max(2.7cqw,12.5px)] ${ON_A_PHONE}`,
+  phone: "aspect-[9/17.8] text-[4.3cqw]",
 };
 
 function AppScreen({
@@ -44,8 +50,13 @@ function AppScreen({
       )}
     >
       <div className={cn("flex flex-col leading-[1.45]", SHAPE[shape])}>
-        {shape === "window" && (
-          <div className="flex h-[2.6em] flex-none items-center gap-[0.5em] bg-[#e3e1da] px-[1em] max-sm:hidden">
+        {shape !== "phone" && (
+          <div
+            className={cn(
+              "flex h-[2.6em] flex-none items-center gap-[0.5em] bg-[#e3e1da] px-[1em] max-sm:hidden",
+              shape === "card" && "lg:hidden",
+            )}
+          >
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
@@ -61,8 +72,8 @@ function AppScreen({
           className={cn(
             "flex flex-1 flex-col items-center",
             shape === "phone"
-              ? "px-[1.8em] pt-[3.2em]"
-              : "justify-center px-[3em] py-[2em] max-sm:px-[2em]",
+              ? "px-[1.2em] py-[1.4em]"
+              : "justify-center px-[3em] py-[2em] max-sm:px-[1.6em]",
           )}
         >
           {children}
@@ -130,10 +141,10 @@ export function ChooseScreen({ className }: { className?: string }) {
     >
       <Orb />
       <Label>Class 8, CBSE</Label>
-      <span className="font-heading text-[3.3em] leading-[1.15] tracking-[-0.03em]">
+      <span className="font-heading text-[3.3em] leading-[1.15] tracking-[-0.03em] max-sm:text-[2.4em]">
         Hello, Deepika.
       </span>
-      <span className="mt-[0.5em] mb-[2.2em] text-[1.2em] text-[#55536a]">
+      <span className="mt-[0.5em] mb-[2.2em] text-center text-[1.2em] text-[#55536a] max-sm:text-[1.05em]">
         Exploring Forces. Ready when you are.
       </span>
       <div className="flex w-[52em] max-w-full items-center gap-[1.2em] rounded-[1.4em] border border-[#0b0b10]/12 bg-white py-[0.9em] pr-[1em] pl-[1.6em] max-sm:flex-wrap">
@@ -154,16 +165,9 @@ export function ChooseScreen({ className }: { className?: string }) {
   );
 }
 
-export function LiveScreen({
-  shape,
-  className,
-}: {
-  shape?: Shape;
-  className?: string;
-}) {
+export function LiveScreen({ className }: { className?: string }) {
   return (
     <AppScreen
-      shape={shape}
       className={className}
       label="A live viva in Ambrace. The examiner asks whether the amount of matter in the ball has changed. The student answers: Oh. No, it’s the same ball. So only the weight changes."
     >
@@ -188,7 +192,7 @@ export function LiveScreen({
           </span>
         </div>
       </div>
-      <div className="mt-[1.8em] flex w-[44em] max-w-full gap-[1em] text-center">
+      <div className="mt-[1.8em] flex w-[44em] max-w-full gap-[1em] text-center max-sm:hidden">
         <span className="rounded-full border border-[#cfcdd8] bg-white px-[1.2em] py-[0.8em]">
           Mute
         </span>
@@ -219,7 +223,7 @@ export function ReportScreen({ className }: { className?: string }) {
             Exploring Forces
           </span>
         </div>
-        <span className="block text-[1.15em]">
+        <span className="block text-[1.15em] max-sm:hidden">
           You know that gravity is weaker on the Moon. At first you said mass
           changes too, then you worked out why it doesn’t.
         </span>
@@ -299,8 +303,8 @@ export function ClassInsightScreen({
         </div>
         <div className="flex flex-col gap-[0.5em]">
           <Label>What the class is missing</Label>
-          {MISSING.map(([idea, mixUp, count]) => (
-            <div key={idea}>
+          {MISSING.map(([idea, mixUp, count], i) => (
+            <div key={idea} className={cn(i > 0 && "max-sm:hidden")}>
               <span className="block text-[1.1em] font-medium">{idea}</span>
               <span className="block text-[#55536a]">
                 {mixUp}{" "}
@@ -311,20 +315,79 @@ export function ClassInsightScreen({
         </div>
         <div className="flex flex-col gap-[0.5em]">
           <Label>Who to help first</Label>
-          {HELP_FIRST.map(([name, reason]) => (
-            <div key={name}>
+          {HELP_FIRST.map(([name, reason], i) => (
+            <div key={name} className={cn(i > 0 && "max-sm:hidden")}>
               <span className="block text-[1.1em] font-medium">{name}</span>
               <span className="block text-[#55536a]">{reason}</span>
             </div>
           ))}
         </div>
-        <div>
+        <div className={cn("max-sm:hidden", shape === "card" && "lg:hidden")}>
           <Label>Ideas for the next lesson</Label>
           <span className="mt-[0.4em] block text-[1.1em]">
             Weigh one object on Earth and on the Moon, on paper, in pairs.
           </span>
         </div>
       </div>
+    </AppScreen>
+  );
+}
+
+/** The app's raised white keys. */
+const KEY =
+  "rounded-[0.8em] bg-[#fbfaf9] shadow-[0_0.15em_0.4em_rgb(11_11_16/0.18)]";
+
+const PICKED = [
+  ["Subject", "Science"],
+  ["Chapter", "Exploring Forces"],
+  ["Topic", "Entire chapter"],
+] as const;
+
+/** The mobile app's home: the dial, the chapter and one key to start. */
+export function MobileHomeScreen({ className }: { className?: string }) {
+  return (
+    <AppScreen
+      shape="phone"
+      className={cn("bg-[#ecebf2]", className)}
+      label="The Ambrace mobile app: the Science chapter Exploring Forces is chosen and ready to start."
+    >
+      <div className="flex w-full items-center justify-between px-[0.8em] font-medium">
+        <span>9:41</span>
+        <span className="h-[0.8em] w-[1.6em] rounded-[0.25em] bg-[#0b0b10]" />
+      </div>
+      <div className="mt-[1.6em] flex w-full items-center justify-between">
+        <span className={cn(KEY, "grid size-[3em] place-items-center")}>
+          <span className="h-[0.9em] w-[1.1em] border-y-[0.14em] border-[#0b0b10]" />
+        </span>
+        <span className={cn(KEY, "px-[1.1em] py-[0.75em] font-medium")}>
+          English
+        </span>
+      </div>
+      <div className="mt-[2.6em] grid size-[15em] flex-none place-items-center rounded-full bg-[#f3f2f5] shadow-[0.7em_0.9em_1.6em_rgb(11_11_16/0.16),-0.5em_-0.5em_1.2em_white]">
+        <div className="grid size-[11.2em] place-items-center rounded-full bg-[#ecebf2] shadow-[inset_0.4em_0.5em_1em_rgb(11_11_16/0.14)]">
+          <Orb />
+        </div>
+      </div>
+      <span className="mt-[1.2em] font-heading text-[1.8em] tracking-[-0.02em]">
+        Exploring Forces
+      </span>
+      <span className="text-[#55536a]">Science · Entire chapter</span>
+      <div className="mt-auto flex w-full gap-[0.5em]">
+        {PICKED.map(([name, value]) => (
+          <span
+            key={name}
+            className={cn(KEY, "flex-auto px-[0.7em] py-[0.7em]")}
+          >
+            <span className="block text-[0.8em] text-[#55536a]">{name}</span>
+            <span className="block text-[0.85em] font-semibold whitespace-nowrap">
+              {value}
+            </span>
+          </span>
+        ))}
+      </div>
+      <span className="mt-[0.6em] w-full rounded-[1em] bg-[#0b0b10] py-[1em] text-center text-[1.15em] font-medium text-white">
+        Start
+      </span>
     </AppScreen>
   );
 }

@@ -51,7 +51,7 @@ export function VivaSteps() {
   }
 
   return (
-    <div className="mt-14 grid items-center gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr]">
+    <div className="mt-10 grid lg:mt-14 items-center gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr]">
       <div
         role="tablist"
         aria-label="How a viva works"

@@ -1,6 +1,7 @@
 "use client";
 
 import { Play, X } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { quietAction } from "@/components/site/actions";
@@ -11,7 +12,14 @@ import { cn } from "@/lib/utils";
  * Opens the demo film over the page. Nothing is asked of YouTube until it is
  * opened, and closing it takes the player away, which also stops the sound.
  */
-export function DemoFilm({ className }: { className?: string }) {
+export function DemoFilm({
+  poster = false,
+  className,
+}: {
+  /** Show a large still of the film to press, in place of a button. */
+  poster?: boolean;
+  className?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -30,10 +38,41 @@ export function DemoFilm({ className }: { className?: string }) {
         type="button"
         aria-haspopup="dialog"
         onClick={show}
-        className={cn(quietAction, "cursor-pointer gap-2.5", className)}
+        className={cn(
+          "cursor-pointer",
+          poster
+            ? "group relative block w-full overflow-hidden rounded-3xl border border-[#3a3946] bg-[#0b0b10] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            : cn(quietAction, "gap-2.5"),
+          className,
+        )}
       >
-        <Play aria-hidden className="size-4 fill-current" />
-        See Ambrace in action
+        {poster ? (
+          <>
+            <Image
+              src="/film-poster.webp"
+              alt=""
+              width={1600}
+              height={900}
+              className="h-auto w-full"
+            />
+            <span className="flex items-center gap-3.5 p-4 text-left sm:absolute sm:bottom-6 sm:left-6 sm:p-0">
+              <span className="grid size-13 flex-none place-items-center rounded-full bg-[#ecebf2] text-[#0b0b10] transition-transform group-hover:scale-105 motion-reduce:transition-none sm:size-16">
+                <Play aria-hidden className="ml-0.5 size-5 fill-current" />
+              </span>
+              <span className="text-lg font-medium">
+                See Ambrace in action
+                <span className="block text-sm font-normal text-[#c4c2cd]">
+                  {DEMO_FILM.length}
+                </span>
+              </span>
+            </span>
+          </>
+        ) : (
+          <>
+            <Play aria-hidden className="size-4 fill-current" />
+            See Ambrace in action
+          </>
+        )}
       </button>
       <dialog
         ref={dialog}

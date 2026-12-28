@@ -1,15 +1,13 @@
 import { Hero } from "@/components/landing/hero";
 import {
   AppComingSoon,
-  BackedBy,
   BackedByStrip,
   Closing,
-  Founders,
   HowItWorks,
-  LearningProfile,
+  Safety,
+  Team,
   TryOne,
   TwoWaysIn,
-  Vision,
   WhatItIs,
   WhatsNext,
   Why,
@@ -28,12 +26,10 @@ export default function HomePage() {
         <Why />
         <HowItWorks />
         <TwoWaysIn />
+        <Safety />
         <AppComingSoon />
-        <LearningProfile />
         <WhatsNext />
-        <Vision />
-        <Founders />
-        <BackedBy />
+        <Team />
         <Closing />
       </main>
       <SiteFooter />

@@ -58,6 +58,7 @@ export const SOCIALS = [
 export const DEMO_FILM = {
   title: "Can you explain it? Meet Ambrace, the voice AI that asks you why",
   url: "https://youtu.be/CyBiMl_78Xo",
+  length: "1 min 19 sec",
   // The no-cookie player. It is only opened by a click, so it may start at once.
   player:
     "https://www.youtube-nocookie.com/embed/CyBiMl_78Xo?autoplay=1&rel=0&playsinline=1",
@@ -77,6 +78,26 @@ export const NAV = [
  * The privacy policy and the delete-account page both state it.
  */
 export const DELETION_REPLY_DAYS = 30;
+
+/** What keeps a student safe. The homepage shows the first three. */
+export const SAFETY = [
+  [
+    "No voice recordings",
+    "We keep the written transcript and the report. We do not keep the audio.",
+  ],
+  [
+    "Teachers see the report",
+    "Only for the vivas they set, and never the transcript.",
+  ],
+  [
+    "Ask a parent first",
+    "Under 18, students confirm that a parent or guardian agrees. An account can be deleted at any time.",
+  ],
+  [
+    "It stays on the chapter",
+    "The examiner keeps to the subject and topics the student chose.",
+  ],
+] as const;
 
 /** One is picked on each visit, so returning visitors meet a new line. */
 export const HEADLINES = [

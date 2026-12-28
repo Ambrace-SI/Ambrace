@@ -101,7 +101,7 @@ describe("the landing page", () => {
     expect(container.querySelector("iframe")).toBeNull();
 
     await userEvent.click(
-      screen.getByRole("button", { name: "See Ambrace in action" }),
+      screen.getByRole("button", { name: /^See Ambrace in action/ }),
     );
     expect(container.querySelector("iframe")?.src).toMatch(
       /^https:\/\/www\.youtube-nocookie\.com\/embed\/CyBiMl_78Xo/,
@@ -121,15 +121,40 @@ describe("the landing page", () => {
   test("the question to try shows the follow-up when asked", async () => {
     render(<HomePage />);
     const ask = screen.getByRole("button", {
-      name: "What would Ambrace ask next?",
+      name: "See what Ambrace asks",
     });
-    expect(ask.getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByText(/would not mark you wrong/)).toBeNull();
 
     await userEvent.click(ask);
 
-    expect(ask.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText(/would not mark you wrong/)).toBeTruthy();
+    const reply = screen.getByText(/would not mark you wrong/);
+    // The button is gone, so a keyboard or screen reader lands on the reply.
+    expect(document.activeElement?.contains(reply)).toBe(true);
+  });
+
+  test("ends with a way to start, and answers what families ask first", () => {
+    const { container } = render(<HomePage />);
+    const last = [...container.querySelectorAll("main section")].at(-1)!;
+    expect(last.textContent).toMatch(/Try now/);
+    expect(last.textContent).toMatch(/Book a school demo/);
+
+    expect(screen.getByText("No voice recordings")).toBeTruthy();
+    expect(screen.getByText("Ask a parent first")).toBeTruthy();
+  });
+
+  test("every section a menu link points at exists, on phones too", () => {
+    const home = render(<HomePage />).container;
+    const menu = home.querySelector("#site-menu")!;
+    const product = render(<ProductPage />).container;
+    const hrefs = [...menu.querySelectorAll("a")].map((a) =>
+      a.getAttribute("href")!,
+    );
+    expect(hrefs).toHaveLength(6);
+    for (const href of hrefs) {
+      const [path, id] = href.split("#");
+      const page = path.startsWith("/product") ? product : home;
+      if (id) expect(page.querySelector(`#${id}`), href).toBeTruthy();
+    }
   });
 
   test("each step of a viva shows its own screen, by mouse or arrow keys", async () => {
